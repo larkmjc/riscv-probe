@@ -97,7 +97,8 @@ static inline unsigned int _lr_aq_w(volatile unsigned int *pvalue)
     unsigned int value;
     asm volatile (
           "lr.w.aq %0, %1"
-        : "=&r"(value), "+A"(*pvalue));
+        : "=&r"(value), "+A"(*pvalue)
+        : : "memory");
     return value;
 }
 
@@ -133,6 +134,7 @@ static inline unsigned int _l_aq_w(volatile unsigned int *pvalue)
           "lw %0, %1\n"
           "fence r,rw"
         : "=&r"(result), "+A"(*pvalue)
+        : : "memory"
     );
     return result;
 }
